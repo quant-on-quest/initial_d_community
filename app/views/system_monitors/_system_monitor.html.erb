@@ -1,0 +1,27 @@
+<%= turbo_frame_tag dom_id(system_monitor, "status") do %>
+    <div class="md:py-4">
+        <% if system_monitor.rocket_heartbeat.present? %>
+        <%= render BadgeComponent.new(text: "Rocket最后活跃时间 · #{system_monitor.rocket_heartbeat.strftime("%Y-%m-%d %H:%M:%S")}", color: 'gray', transparent_background: true) do |badge| %>
+            <% badge.with_leader_text(css: "flex relative h-2 w-2") do %>
+                <%= heartbeat_dot(system_monitor.rocket_heartbeat) %>
+            <% end %>
+        <% end %>
+        <% end %>
+
+        <% if system_monitor.qmt_proxy_heartbeat.present? %>
+        <%= render BadgeComponent.new(text: "QMT Proxy最后活跃时间 · #{system_monitor.qmt_proxy_heartbeat&.strftime("%Y-%m-%d %H:%M:%S")}", color: 'gray', transparent_background: true) do |badge| %>
+            <% badge.with_leader_text(css: "flex relative h-2 w-2") do %>
+                <%= heartbeat_dot(system_monitor.qmt_proxy_heartbeat) %>
+            <% end %>
+        <% end %>
+        <% end %>
+
+        <% if system_monitor.trading_plan_updated_at.present? %>
+        <%= render BadgeComponent.new(text: "交易计划更新时间 · #{system_monitor.trading_plan_updated_at&.strftime("%Y-%m-%d %H:%M:%S")}", color: 'gray', transparent_background: true) do |badge| %>
+            <% badge.with_leader_text(css: "flex relative h-2 w-2") do %>
+                <%= heartbeat_dot(system_monitor.trading_plan_updated_at) %>
+            <% end %>
+        <% end %>
+        <% end %>
+    </div>
+<% end %>

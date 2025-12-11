@@ -1,0 +1,11 @@
+<%= tag.section class: class_names(@container_css, @max_width_container) do %>
+  <%= tag.div class: @header_css do %>
+    <%= leader %>
+
+    <%= header %>
+  <% end %>
+
+  <%= tag.p content, class: "mt-0.5 text-base text-gray-500" if content.present? %>
+
+  <%= tag.ul safe_join(actions), class: actions_css if actions? %>
+<% end %>

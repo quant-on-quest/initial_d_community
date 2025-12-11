@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  theoretical_ratio: 9.99
+  actual_ratio: 9.99
+  position_ratio: 9.99
+  occupied_capital: 9.99
+  daily_profit_loss: 9.99
+  daily_return_rate: 9.99
+  snapshot_date: 2025-11-25 16:10:24
+
+two:
+  name: MyString
+  theoretical_ratio: 9.99
+  actual_ratio: 9.99
+  position_ratio: 9.99
+  occupied_capital: 9.99
+  daily_profit_loss: 9.99
+  daily_return_rate: 9.99
+  snapshot_date: 2025-11-25 16:10:24

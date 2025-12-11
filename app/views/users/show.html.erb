@@ -1,0 +1,24 @@
+<%= render HeadingComponent.new().with_content("用户信息") %>
+
+<div class="mt-6">
+  <%= render Heading::WithActionsComponent.new(wrapper_css: 'flex items-center justify-between pb-2 border-b border-gray-200', level: 'h2') do |heading| %>
+    <% heading.with_action do %>
+      <%= link_to "重新生成", regenerate_api_key_user_path, 
+          data: { turbo_method: :put }, 
+          class: primary_button_css %>
+    <% end %>
+    API Key
+  <% end %>
+
+  <%= render CopyToClipboardComponent.new(container_css: 'relative flex items-center justify-between px-3 py-2 text-base text-gray-700 border border-gray-200 rounded-md mt-6') do |clipboard| %>
+    <% clipboard.with_button(css: "absolute flex items-center gap-1 right-1 px-2 py-1 bg-gray-100 text-gray-800 rounded-full") do %>
+      <span class="text-xs font-semibold tracking-tight">复制</span>
+      <%= icon("clipboard-document", class: "size-4") %>
+    <% end %>
+    <% clipboard.with_success_button(css: "absolute flex items-center gap-1 right-1 px-2 py-1 bg-green-100 text-green-800 rounded-full") do %>
+      <span class="text-xs font-semibold tracking-tight">已复制</span>
+      <%= icon("clipboard-document-check", class: "size-4") %>
+    <% end %>
+    <%= Current.user.get_api_key %>
+  <% end %>
+</div>

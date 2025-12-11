@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= content_for(:title) || "Initial D" %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Initial D">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <meta data-controller="authentication" data-bridge-authenticated="<%= authenticated? ? "authenticated" : "unauthenticated" %>">
+
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= yield :head %>
+
+  <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+  <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+
+  <%# Includes all stylesheet files in app/assets/stylesheets %>
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+</head>
+
+
+<body class="bg-white">
+  <div class="flex items-center justify-center w-full h-screen">
+    <div class="w-full h-full grid grid-cols-12">
+      <div class="flex flex-col items-center justify-center w-full h-full px-4 md:px-6 col-span-12 md:col-span-6">
+        <%= yield %>
+      </div>
+
+      <div class="flex flex-col justify-center px-4 col-span-12 bg-linear-to-r from-gray-50 to-white md:px-8 lg:px-12 md:col-span-6">
+        <p class="relative font-serif text-base font-light text-gray-600 md:text-lg lg:text-2xl before:content-['“'] before:absolute before:-top-14 before:font-serif before:-left-1 before:text-8xl before:font-black">
+          弯道快才是真快，直线谁不会加速啊？
+        </p>
+
+        <div class="flex items-center mt-6 gap-3">
+          
+          <%= image_tag "gqlj.webp", class: "object-cover overflow-hidden rounded-full size-9 shrink-0" %>
+
+          <p class="block leading-none">
+            <small class="text-sm font-medium tracking-tight text-gray-500 lg:text-base">高桥凉介</small>
+
+            <small class="block text-xs font-light text-gray-400 md:text-sm">公路最快理论</small>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+</body>
+</html>

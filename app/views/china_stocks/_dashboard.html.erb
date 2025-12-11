@@ -1,0 +1,42 @@
+<%= turbo_frame_tag "china-stocks-dashboard" do %>
+  <% unless turbo_native_app? %>
+    <%= render HeadingComponent.new() do |heading| %>
+      <% heading.with_description { "数据时间: #{china_stocks&.first&.snapshot_date&.strftime("%Y-%m-%d %H:%M:%S")}" } %>
+      A · 个股表现
+    <% end %>
+  <% end %>
+
+  <% content_for(:title, "个股表现 · #{china_stocks&.first&.snapshot_date&.strftime("%m月%d日 %H:%M")}") %>
+
+  <div class="md:py-4 overflow-x-auto">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>策略名称</th>
+          <th>证券代码</th>
+          <th>证券名称</th>
+          <th>持仓量</th>
+          <th>当日盈亏</th>
+          <th>当日收益率</th>
+          <th>累计盈亏</th>
+          <th>累计收益率</th>
+          <th>偏移量</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% china_stocks.each do |china_stock| %>
+          <tr>
+            <td><%= china_stock.strategy_name %></td>
+            <td><%= xueqiu_link china_stock.security_code %></td>
+            <td><%= china_stock.security_name %></td>
+            <td><%= china_stock.position_quantity %></td>
+            <td><%= format_profit_loss china_stock.daily_profit_loss %></td>
+            <td><%= format_rate china_stock.daily_return_rate %></td>
+            <td><%= format_profit_loss china_stock.cumulative_profit_loss %></td>
+            <td><%= format_rate china_stock.cumulative_return_rate %></td>
+            <td><%= china_stock.offset %></td>
+          </tr>
+        <% end %>
+      </tbody>
+  </div>
+<% end %>

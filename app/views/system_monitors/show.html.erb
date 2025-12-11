@@ -1,0 +1,15 @@
+<% unless turbo_native_app? %>
+    <%= render HeadingComponent.new().with_content("系统监控") %>
+<% end %>
+
+<% content_for(:title, "系统监控") %>
+
+<div id="<%= dom_id(@system_monitor, "status") %>">
+    <%= render @system_monitor %>
+</div>
+
+<div class="md:py-4 overflow-x-auto" >
+    <div id="<%= dom_id(@system_monitor, "trading-plan") %>">
+        <%= render "trading_plan", latest_trading_plan: @latest_trading_plan, system_monitor: @system_monitor %>
+    </div>
+</div>

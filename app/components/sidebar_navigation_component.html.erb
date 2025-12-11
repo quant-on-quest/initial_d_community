@@ -1,0 +1,11 @@
+<%= tag.nav data: {controller: "data-attribute", data_attribute_key_value: "hide-menu"}, class: container_css do %>
+  <%= toggle_button %>
+
+  <div>
+    <%= logo %>
+
+    <%= safe_join(sections) %>
+  </div>
+
+  <%= tag.div trailer, class: "mt-4" if trailer? %>
+<% end %>

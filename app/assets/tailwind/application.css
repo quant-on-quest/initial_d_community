@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@source "../../components/*.rb";
+@source not "./daisyui{,*}.mjs";
+
+@plugin "./daisyui.mjs";
+
+@plugin "./daisyui-theme.mjs"{
+}
+
+.text-stock-up {
+  @apply text-red-500;
+}
+
+.text-stock-down {
+  @apply text-green-500;
+}
+
+.app-section-header {
+  @apply flex items-center justify-between pb-2 border-b border-gray-200 py-4
+}

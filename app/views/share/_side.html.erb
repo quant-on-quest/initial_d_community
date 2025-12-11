@@ -1,0 +1,44 @@
+<%= render SidebarNavigationComponent.new(width: "w-1/6 max-w-[20%]") do |navigation| %>
+  <% navigation.with_logo do %>
+    <%= image_tag "icon.svg", class: "size-8" %>
+    <span class="text-base font-semibold text-gray-700">Initial D</span>
+  <% end %>
+  <% navigation.with_section() do |section| %>
+    <% section.with_link(href: system_monitor_path) { "系统监控" } %>
+  <% end %>
+  <% navigation.with_section(name: "A股") do |section| %>
+    <% section.with_link(href: china_strategies_path) { "策略表现" } %>
+    <% section.with_link(href: china_stocks_path) { "个股表现" } %>
+    <% section.with_link(href: china_stock_positions_path) { "当前持仓" } %>
+  <% end %>
+  <% navigation.with_section(name: "B圈") do |section| %>
+    <% section.with_link(href: "#") { "策略表现" } %>
+  <% end %>
+  <% navigation.with_trailer do %>
+    <%= render DropdownComponent.new(
+      position: "top-start",
+      padding: "mx-4",
+      data_transitions: {
+        transition_enter: "transition ease-out duration-100",
+        transition_enter_start: "opacity-0 scale-95",
+        transition_enter_end: "opacity-100 scale-100",
+        transition_leave: "transition ease-in duration-75",
+        transition_leave_start: "opacity-100 scale-100",
+        transition_leave_end: "opacity-0 scale-95",
+      }
+    ) do |dropdown| %>
+      <%= dropdown.with_button do %>
+        <span class="flex items-center w-full px-4 py-2 text-sm font-medium text-gray-800 rounded-sm gap-2 transition ease-in-out duration-200 hover:bg-gray-100">
+          <%= render AvatarComponent.new(user: Current.user) %>
+          个人中心
+        </span>
+      <% end %>
+      <% dropdown.with_item do %>
+        <%= link_to "用户信息", user_path %>
+      <% end %>
+      <%= dropdown.with_trailer do %>
+        <%= link_to "退出登录", session_path, data: { turbo_method: :delete }, class: "block hover:text-red-500" %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

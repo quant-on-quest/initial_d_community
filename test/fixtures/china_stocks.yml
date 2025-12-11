@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  strategy_name: MyString
+  security_code: MyString
+  security_name: MyString
+  position_quantity: 9.99
+  position_ratio: 9.99
+  offset: MyString
+  daily_profit_loss: 9.99
+  daily_return_rate: 9.99
+  cumulative_profit_loss: 9.99
+  cumulative_return_rate: 9.99
+  slippage: 9.99
+
+two:
+  strategy_name: MyString
+  security_code: MyString
+  security_name: MyString
+  position_quantity: 9.99
+  position_ratio: 9.99
+  offset: MyString
+  daily_profit_loss: 9.99
+  daily_return_rate: 9.99
+  cumulative_profit_loss: 9.99
+  cumulative_return_rate: 9.99
+  slippage: 9.99

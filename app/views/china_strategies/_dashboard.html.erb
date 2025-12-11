@@ -1,0 +1,38 @@
+<%= turbo_frame_tag "china-strategies-dashboard" do %>
+  <% unless turbo_native_app? %>
+    <%= render HeadingComponent.new() do |heading| %>
+      <% heading.with_description { "数据时间: #{get_update_time(daily_items)}" } %>
+      A · 策略表现
+    <% end %>
+  <% end %>
+
+  <% content_for(:title, "策略表现 · #{get_update_time(daily_items)}") %>
+
+  <% if daily_items.blank? or daily_items.first[:items].blank? or daily_items.first[:items].first.blank? %>
+    <div class="py-53">
+      <%= render EmptyStateComponent.new() do |empty_state| %>
+        <% empty_state.with_header { "暂无数据" } %>
+        请通过API上传数据
+      <% end %>
+    </div>
+  <% else %>
+    <div class="w-full flex flex-col md:flex-row md:py-4">
+      <div class="w-full md:w-1/2 flex items-center">
+        <%= change_daily_data_to_horizontal_bar(daily_items) %>
+      </div>
+      <div class="w-full md:w-1/2">
+        <%= change_daily_data_to_chart_actual_ratio(daily_items) %>
+      </div>
+    </div>
+    <%= render HeadingComponent.new(
+      wrapper_css: 'app-section-header', 
+      level: 'h2'
+      ).with_content("历史表现") %>
+    <div class="py-4">
+      <%= change_daily_data_to_chart(daily_items) %>
+    </div>
+    <div class="py-4">
+      <%= change_daily_data_to_chart_position(daily_items) %>
+    </div>
+  <% end %>
+<% end %>
