@@ -69,7 +69,7 @@ end
 
 gem "view_component"
 gem "rails_icons", "~> 1.5"
-gem "rails-i18n", "~> 8.0.0"
+gem "rails-i18n", "~> 8.1.0"
 
 gem "chartkick"
 gem "csv"
